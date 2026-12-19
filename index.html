@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Einkaufsliste" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFXElEQVR4nO3dwW4aVxSH8YPFusHh2RqvUrtSX6B1s6rjGNpuKvUZQpxd362CN6CLkRCN/Ydh5s6cM+d+P82ikhs83PP5woCRZ9/99ZMBr5nbfu99DgjqyvsEEBdxQCIOSMQBiTggzY2LFQjsHJCIAxJxQJobTzogsHNA4moFEjsHJOKARByQiAMScUDiagUSOwckXiGFxM4BiTggEQckrlYgsXNAIg5IxAGJOCDNZ95ngLD4lD2kufcJ+Nv99ll9afHnj2OeSTSzN3/ceZ+DgxNBKBWGUl0cHbI4VlUiFcXRM4tjlSRSRRwFsziWPpEr21vuY6AyrGnO+94NeiR/EWz3MFQZ49y+r8xxjDO5xH2kjWPMmWXt48r/kW2AY/xp7R4+u9/r4kfCnWP3sKnq+w5n9mZ9630OJe0+bjr8q8Xvd4Pe1ERV/d7K6UEevtqtkgRS7Rztp9jh53vQG48pz3OOoYfX/l+l2WnyxNFSnx/rNFtCS3XF0X+6VfWR5L2VNjv5Yn1X5Hst1ndnv9fu48Z9Tfofde0cuEiGV0h3j5uz93Oxvi34HRctLvF2jxv3lel5sHNAqiKONj/oEW4zmiriQDeTv1rZPX45fy8H+u7n7B6/uK9PnyP/zrFY3U7uloPIHwc6Iw5IxAEp/6fsfe/gpJd3tvj03vscENRkfhNs+/TsfQolXT/94H0K50XfOZI18VLkSuLGkT6LYzETCXq1UlUZFvX+Rowj5koNLeC9DvfeSsA1Gs326dl9/eO+t7Jd1VtGI9QKBIoj1Lo4irMOUeKIsyIRBFmNEL9DGmQtQtmunt3nEmXnQED+Vyvb1VfvRQhqu/rqOxp2DkjEAck5ju2ax5RTfNeHnQMScUDir0OG5zcgdg5I/C37+NwGxM4BiTiKuV4F/YXLzoijjKaMZH1wtVLAcRPNf28/lXvxiquV6Xp1t8ixhRBHLyciSNAHcQzoevV+0okQR3ctBz/dPvJ/yn4g7Ufe88mp44D4W/ZdjFaGmTkOiIeVi41ahiviuEw9ZRhxXGS6Ty27IY62LiojwbZhxDGEHGUY76205PlUg/dWIqvqSegx4jij2jIscRxFrixqLsMCfMp+EEV+9SZMGW7TSbhzvPzVm543Ui3vT9mX9nKoHcYc6yUNv+mk2jnUUC8adqwyXOWJ4/RQh3iYyF2GpYmjzexL/T+N9GVYjjjaT7TU7lJDGZYgjksfL/o/L6mkDEtwtdJhVH2uaBzK4Gqlj559hC7DVZJXSDv3MYUXu9ymk2HnaBR5fCl7+1OXJw4bcn4VlmHJ4rBhplhnGZbgauWlsrP0L8NvOtl2jkapifqX4SpnHFZirpWXYYnjsH7TpQzLHYcx436uZmaOxwg69BEqKcfpXNl+73mM4qJhhyrDzBynk/xh5aDlyMOV4aqWOOzk4JsvUcY3KorDRASUocy9T2BspNBeXTsHLsKn7MPzGxA7ByTigEQckJx/h3T54cZ7BUJbfrhxnA47BySuVmJznY7/zrH8lUeW17mvjH8cCCtEHO4/IgFFWJMQcViMtYgjyGpEicPCrIi7OOvg/bmV/x/L+yjr4mV5f+M+hcMRaOdo1NxHtPvu/in7V47l/TvvZXGwvH/nvvLfHOF2jkZtfcS8v7O3v3zvfQ6n/Pv3P96nMKyYWTSix3GQrJLITRzM3v48jTgwvqDPORABcUAiDkjEAYm/ZQ+Jv2UPiYcVSMQBiTggEQck4oDE51YgsXNAIg5IxAFpbjzpgMDOAYmrFUjsHJCIAxJxQCIOSMQBiasVSOwckHiFFBI7ByTigEQckLhagcTOAYk4IBEHJOKA9B+HFbTPfzrweAAAAABJRU5ErkJggg==" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFXElEQVR4nO3dwW4aVxSH8YPFusHh2RqvUrtSX6B1s6rjGNpuKvUZQpxd362CN6CLkRCN/Ydh5s6cM+d+P82ikhs83PP5woCRZ9/99ZMBr5nbfu99DgjqyvsEEBdxQCIOSMQBiTggzY2LFQjsHJCIAxJxQJobTzogsHNA4moFEjsHJOKARByQiAMScUDiagUSOwckXiGFxM4BiTggEQckrlYgsXNAIg5IxAGJOCDNZ95ngLD4lD2kufcJ+Nv99ll9afHnj2OeSTSzN3/ceZ+DgxNBKBWGUl0cHbI4VlUiFcXRM4tjlSRSRRwFsziWPpEr21vuY6AyrGnO+94NeiR/EWz3MFQZ49y+r8xxjDO5xH2kjWPMmWXt48r/kW2AY/xp7R4+u9/r4kfCnWP3sKnq+w5n9mZ9630OJe0+bjr8q8Xvd4Pe1ERV/d7K6UEevtqtkgRS7Rztp9jh53vQG48pz3OOoYfX/l+l2WnyxNFSnx/rNFtCS3XF0X+6VfWR5L2VNjv5Yn1X5Hst1ndnv9fu48Z9Tfofde0cuEiGV0h3j5uz93Oxvi34HRctLvF2jxv3lel5sHNAqiKONj/oEW4zmiriQDeTv1rZPX45fy8H+u7n7B6/uK9PnyP/zrFY3U7uloPIHwc6Iw5IxAEp/6fsfe/gpJd3tvj03vscENRkfhNs+/TsfQolXT/94H0K50XfOZI18VLkSuLGkT6LYzETCXq1UlUZFvX+Rowj5koNLeC9DvfeSsA1Gs326dl9/eO+t7Jd1VtGI9QKBIoj1Lo4irMOUeKIsyIRBFmNEL9DGmQtQtmunt3nEmXnQED+Vyvb1VfvRQhqu/rqOxp2DkjEAck5ju2ax5RTfNeHnQMScUDir0OG5zcgdg5I/C37+NwGxM4BiTiKuV4F/YXLzoijjKaMZH1wtVLAcRPNf28/lXvxiquV6Xp1t8ixhRBHLyciSNAHcQzoevV+0okQR3ctBz/dPvJ/yn4g7Ufe88mp44D4W/ZdjFaGmTkOiIeVi41ahiviuEw9ZRhxXGS6Ty27IY62LiojwbZhxDGEHGUY76205PlUg/dWIqvqSegx4jij2jIscRxFrixqLsMCfMp+EEV+9SZMGW7TSbhzvPzVm543Ui3vT9mX9nKoHcYc6yUNv+mk2jnUUC8adqwyXOWJ4/RQh3iYyF2GpYmjzexL/T+N9GVYjjjaT7TU7lJDGZYgjksfL/o/L6mkDEtwtdJhVH2uaBzK4Gqlj559hC7DVZJXSDv3MYUXu9ymk2HnaBR5fCl7+1OXJw4bcn4VlmHJ4rBhplhnGZbgauWlsrP0L8NvOtl2jkapifqX4SpnHFZirpWXYYnjsH7TpQzLHYcx436uZmaOxwg69BEqKcfpXNl+73mM4qJhhyrDzBynk/xh5aDlyMOV4aqWOOzk4JsvUcY3KorDRASUocy9T2BspNBeXTsHLsKn7MPzGxA7ByTigEQckJx/h3T54cZ7BUJbfrhxnA47BySuVmJznY7/zrH8lUeW17mvjH8cCCtEHO4/IgFFWJMQcViMtYgjyGpEicPCrIi7OOvg/bmV/x/L+yjr4mV5f+M+hcMRaOdo1NxHtPvu/in7V47l/TvvZXGwvH/nvvLfHOF2jkZtfcS8v7O3v3zvfQ6n/Pv3P96nMKyYWTSix3GQrJLITRzM3v48jTgwvqDPORABcUAiDkjEAYm/ZQ+Jv2UPiYcVSMQBiTggEQck4oDE51YgsXNAIg5IxAFpbjzpgMDOAYmrFUjsHJCIAxJxQCIOSMQBiasVSOwckHiFFBI7ByTigEQckLhagcTOAYk4IBEHJOKA9B+HFbTPfzrweAAAAABJRU5ErkJggg==" />
+  <title>Meine Einkaufsliste</title>
+  <style>
+    :root {
+      --bg: #f3f5f7;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0f766e;
+      --primary-dark: #0d5f59;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      min-height: 100%;
+    }
+
+    body {
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: calc(14px + var(--safe-top)) 16px 14px;
+      box-shadow: 0 2px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    .header-top {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title-wrap {
+      min-width: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    /* Quick Add Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.85);
+    }
+
+    .add-card {
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+    }
+
+    .form-row-store {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #eef2f6;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill-count {
+      font-size: 12px;
+      opacity: 0.75;
+      font-weight: 600;
+    }
+
+    /* Store Blocks */
+    .stores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .store-card {
+      overflow: hidden;
+    }
+
+    .store-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .store-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .store-color-bar {
+      width: 6px;
+      height: 26px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .store-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .store-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .store-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ghost-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ghost-btn:active {
+      background: #f3f4f6;
+    }
+
+    /* Items */
+    .items-wrap {
+      padding: 4px 0;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row.checked {
+      background: #fafafa;
+    }
+
+    .check-btn {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .item-row.checked .check-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .item-row.checked .item-name {
+      text-decoration: line-through;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .item-qty {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ecfdf5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .item-row.checked .item-qty {
+      background: #f3f4f6;
+      color: #9ca3af;
+    }
+
+    .item-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .item-row.checked .item-note {
+      color: #9ca3af;
+    }
+
+    .item-menu-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-menu-btn:active {
+      background: #f1f5f9;
+    }
+
+    /* Checked divider */
+    .done-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #eef2f6;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .clear-done-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+
+    /* Empty store state */
+    .store-empty {
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Global Footer actions */
+    .footer-tools {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px calc(20px + var(--safe-bottom));
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: #d1d5db;
+      margin: 0 auto 12px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sheet-section {
+      margin-bottom: 14px;
+    }
+
+    .sheet-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-stepper .btn {
+      width: 48px;
+      font-size: 20px;
+    }
+
+    .qty-display {
+      flex: 1;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .move-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .move-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .move-btn.current {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Favorites list */
+    .fav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--surface-muted);
+    }
+
+    .fav-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fav-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .fav-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Store settings row */
+    .store-setting-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .color-input {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      background: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .export-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      background: var(--surface-muted);
+      color: var(--text);
+      resize: vertical;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+      .sheet {
+        border-radius: 20px;
+        padding-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="app-title-wrap">
+        <h1 class="app-title">🛒 Meine Einkaufsliste</h1>
+        <p class="app-subtitle" id="headerStats">0 offen · 0 im Wagen</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnFavorites" title="Stammartikel" aria-label="Stammartikel">⭐</button>
+        <button class="icon-btn" id="btnShare" title="Liste teilen / kopieren" aria-label="Liste teilen">📤</button>
+        <button class="icon-btn" id="btnSettings" title="Geschäfte &amp; Backup" aria-label="Einstellungen">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Add Form -->
+    <section class="card add-card" aria-label="Artikel hinzufügen">
+      <form id="addForm" class="form-grid" autocomplete="off">
+        <input
+          type="text"
+          id="inputName"
+          class="input"
+          placeholder="Artikel eingeben (z. B. Vollkornbrot, H-Milch...)"
+          required
+        />
+        <div class="form-row-2">
+          <input
+            type="text"
+            inputmode="decimal"
+            id="inputQty"
+            class="input"
+            placeholder="Menge"
+            value="1"
+          />
+          <select id="inputUnit" class="select" aria-label="Einheit">
+            <option value="Stück">Stück</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="l">Liter (l)</option>
+            <option value="Packung">Packung</option>
+            <option value="Dose">Dose</option>
+            <option value="Flasche">Flasche</option>
+            <option value="Glas">Glas</option>
+            <option value="Becher">Becher</option>
+            <option value="Beutel">Beutel</option>
+            <option value="Bund">Bund</option>
+            <option value="Netz">Netz</option>
+            <option value="Scheiben">Scheiben</option>
+            <option value="Rolle">Rolle</option>
+            <option value="">(ohne Einheit)</option>
+          </select>
+        </div>
+        <div class="form-row-store">
+          <select id="inputStore" class="select" aria-label="Geschäft"></select>
+          <input
+            type="text"
+            id="inputNote"
+            class="input"
+            placeholder="Notiz (optional)"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">+ Auf die Liste</button>
+      </form>
+    </section>
+
+    <!-- Store Filter Pills -->
+    <nav class="filter-bar" id="filterBar" aria-label="Geschäfte filtern"></nav>
+
+    <!-- Store Blocks -->
+    <section class="stores-list" id="storesContainer"></section>
+
+    <!-- Footer quick actions -->
+    <div class="footer-tools" id="footerTools"></div>
+  </main>
+
+  <!-- Item Action Sheet -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="itemModalTitle">Artikel bearbeiten</h2>
+        <button class="ghost-btn" data-close="itemModal" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="sheet-section">
+        <span class="sheet-label">Menge schnell ändern</span>
+        <div class="qty-stepper">
+          <button type="button" class="btn btn-secondary" id="qtyMinus">−</button>
+          <div class="qty-display" id="qtyDisplay">1 Stück</div>
+          <button type="button" class="btn btn-secondary" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <span class="sheet-label">In anderes Geschäft verschieben</span>
+        <div class="move-grid" id="moveGrid"></div>
+      </div>
+
+      <div class="sheet-section">
+        <span class="sheet-label">Details anpassen</span>
+        <div class="form-grid">
+          <input type="text" id="editName" class="input" placeholder="Artikelname" />
+          <div class="form-row-2">
+            <input type="text" inputmode="decimal" id="editQty" class="input" placeholder="Menge" />
+            <select id="editUnit" class="select">
+              <option value="Stück">Stück</option>
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="ml">ml</option>
+              <option value="l">Liter (l)</option>
+              <option value="Packung">Packung</option>
+              <option value="Dose">Dose</option>
+              <option value="Flasche">Flasche</option>
+              <option value="Glas">Glas</option>
+              <option value="Becher">Becher</option>
+              <option value="Beutel">Beutel</option>
+              <option value="Bund">Bund</option>
+              <option value="Netz">Netz</option>
+              <option value="Scheiben">Scheiben</option>
+              <option value="Rolle">Rolle</option>
+              <option value="">(ohne Einheit)</option>
+            </select>
+          </div>
+          <input type="text" id="editNote" class="input" placeholder="Notiz (optional)" />
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-primary" id="btnSaveEdit">Änderungen speichern</button>
+        <button type="button" class="btn btn-secondary" id="btnAddFavFromItem">⭐ Als Stammartikel merken</button>
+        <button type="button" class="btn btn-danger" id="btnDeleteItem">🗑️ Artikel löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal-backdrop" id="favModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="favModalTitle">⭐ Stammartikel</h2>
+        <button class="ghost-btn" data-close="favModal" aria-label="Schließen">✕</button>
+      </div>
+      <p style="margin: 0 0 12px; font-size: 14px; color: var(--text-muted);">
+        Tippe auf einen Stammartikel, um ihn sofort wieder auf deine Liste zu setzen. Neue Stammartikel speicherst du über das ⋯-Menü direkt am Artikel.
+      </p>
+      <div id="favList"></div>
+    </div>
+  </div>
+
+  <!-- Share / Export Text Modal -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="shareModalTitle">📤 Liste teilen (WhatsApp / SMS)</h2>
+        <button class="ghost-btn" data-close="shareModal" aria-label="Schließen">✕</button>
+      </div>
+      <textarea id="shareText" class="export-textarea" readonly></textarea>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-primary" id="btnCopyShare">📋 Text kopieren</button>
+        <button type="button" class="btn btn-secondary" id="btnNativeShare" style="display:none;">Teilen über iPhone-Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="settingsModalTitle">⚙️ Geschäfte &amp; Datensicherung</h2>
+        <button class="ghost-btn" data-close="settingsModal" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="sheet-section">
+        <span class="sheet-label">Deine 4 Geschäfte (Name &amp; Farbe)</span>
+        <div id="storeSettingsList"></div>
+        <button type="button" class="btn btn-primary" id="btnSaveStores">Geschäfte speichern</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <div class="sheet-section">
+        <span class="sheet-label">Backup (JSON-Datei sichern &amp; wiederherstellen)</span>
+        <div class="sheet-actions" style="margin-top: 0;">
+          <button type="button" class="btn btn-secondary" id="btnExportJson">💾 Backup herunterladen (.json)</button>
+          <button type="button" class="btn btn-secondary" id="btnImportJsonTrigger">📂 Backup wiederherstellen (.json)</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <div class="sheet-section" style="margin-bottom: 0;">
+        <span class="sheet-label">Aufräumen</span>
+        <div class="sheet-actions" style="margin-top: 0;">
+          <button type="button" class="btn btn-danger" id="btnClearAllItems">🗑️ Alle Artikel von der Liste löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "meine_einkaufsliste_data_v1";
+
+      const DEFAULT_STORES = [
+        { id: "store_1", name: "Kaufland", color: "#dc2626" },
+        { id: "store_2", name: "Aldi", color: "#2563eb" },
+        { id: "store_3", name: "Rossmann", color: "#db2777" },
+        { id: "store_4", name: "Lidl / Sonstiges", color: "#d97706" }
+      ];
+
+      function createEmptyState() {
+        return {
+          stores: DEFAULT_STORES.map(function (s) { return Object.assign({}, s); }),
+          items: [],
+          favorites: [],
+          selectedFilter: "all",
+          lastStoreId: "store_1"
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createEmptyState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.stores) || parsed.stores.length !== 4) {
+            return createEmptyState();
+          }
+          return {
+            stores: parsed.stores,
+            items: Array.isArray(parsed.items) ? parsed.items : [],
+            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+            selectedFilter: parsed.selectedFilter || "all",
+            lastStoreId: parsed.lastStoreId || parsed.stores[0].id
+          };
+        } catch (e) {
+          return createEmptyState();
+        }
+      }
+
+      let state = loadState();
+      let activeItemId = null;
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast("Hinweis: Speicher konnte nicht beschrieben werden.");
+        }
+      }
+
+      function uid() {
+        return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      function formatQty(qty, unit) {
+        const q = String(qty || "").trim();
+        const u = String(unit || "").trim();
+        if (!q && !u) return "";
+        if (!u) return q;
+        if (!q) return u;
+        return q + " " + u;
+      }
+
+      function parseNumber(val) {
+        const normalized = String(val || "").trim().replace(",", ".");
+        const num = parseFloat(normalized);
+        return isNaN(num) ? null : num;
+      }
+
+      function formatNumber(num) {
+        const rounded = Math.round(num * 100) / 100;
+        return String(rounded).replace(".", ",");
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function renderStoreSelect() {
+        const sel = document.getElementById("inputStore");
+        const currentVal = sel.value || state.lastStoreId;
+        sel.innerHTML = state.stores.map(function (s) {
+          return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>';
+        }).join("");
+        const exists = state.stores.some(function (s) { return s.id === currentVal; });
+        sel.value = exists ? currentVal : state.stores[0].id;
+      }
+
+      function renderHeaderStats() {
+        const openCount = state.items.filter(function (i) { return !i.checked; }).length;
+        const doneCount = state.items.filter(function (i) { return i.checked; }).length;
+        document.getElementById("headerStats").textContent = openCount + " offen · " + doneCount + " im Wagen";
+      }
+
+      function renderFilterBar() {
+        const bar = document.getElementById("filterBar");
+        const totalOpen = state.items.filter(function (i) { return !i.checked; }).length;
+
+        let html = '<button type="button" class="pill ' + (state.selectedFilter === "all" ? "active" : "") + '" data-filter="all">' +
+          'Alle <span class="pill-count">(' + totalOpen + ')</span></button>';
+
+        state.stores.forEach(function (store) {
+          const openInStore = state.items.filter(function (i) {
+            return i.storeId === store.id && !i.checked;
+          }).length;
+          const activeClass = state.selectedFilter === store.id ? "active" : "";
+          html += '<button type="button" class="pill ' + activeClass + '" data-filter="' + escapeHtml(store.id) + '">' +
+            '<span class="pill-dot" style="background:' + escapeHtml(store.color) + '"></span>' +
+            escapeHtml(store.name) +
+            ' <span class="pill-count">(' + openInStore + ')</span>' +
+            '</button>';
+        });
+
+        bar.innerHTML = html;
+      }
+
+      function renderItemRow(item) {
+        const qtyText = formatQty(item.qty, item.unit);
+        return (
+          '<div class="item-row ' + (item.checked ? "checked" : "") + '" data-id="' + escapeHtml(item.id) + '">' +
+            '<button type="button" class="check-btn" data-action="toggle" aria-label="Abhaken">' +
+              (item.checked ? "✓" : "") +
+            '</button>' +
+            '<div class="item-main" data-action="toggle">' +
+              '<div class="item-top">' +
+                '<span class="item-name">' + escapeHtml(item.name) + '</span>' +
+                (qtyText ? '<span class="item-qty">' + escapeHtml(qtyText) + '</span>' : '') +
+              '</div>' +
+              (item.note ? '<div class="item-note">' + escapeHtml(item.note) + '</div>' : '') +
+            '</div>' +
+            '<button type="button" class="item-menu-btn" data-action="menu" aria-label="Optionen">⋯</button>' +
+          '</div>'
+        );
+      }
+
+      function renderStores() {
+        const container = document.getElementById("storesContainer");
+        const visibleStores = state.selectedFilter === "all"
+          ? state.stores
+          : state.stores.filter(function (s) { return s.id === state.selectedFilter; });
+
+        container.innerHTML = visibleStores.map(function (store) {
+          const storeItems = state.items.filter(function (i) { return i.storeId === store.id; });
+          const openItems = storeItems.filter(function (i) { return !i.checked; });
+          const checkedItems = storeItems
+            .filter(function (i) { return i.checked; })
+            .sort(function (a, b) { return (a.checkedAt || 0) - (b.checkedAt || 0); });
+
+          let bodyHtml = "";
+          if (storeItems.length === 0) {
+            bodyHtml =
+              '<div class="store-empty">' +
+                '<span>Noch keine Artikel</span>' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-quick-store="' + escapeHtml(store.id) + '">+ Artikel hinzufügen</button>' +
+              '</div>';
+          } else {
+            bodyHtml = '<div class="items-wrap">';
+            openItems.forEach(function (item) {
+              bodyHtml += renderItemRow(item);
+            });
+            if (checkedItems.length > 0) {
+              bodyHtml +=
+                '<div class="done-divider">' +
+                  '<span>Im Wagen / Erledigt (' + checkedItems.length + ')</span>' +
+                  '<button type="button" class="clear-done-link" data-clear-store="' + escapeHtml(store.id) + '">Leeren</button>' +
+                '</div>';
+              checkedItems.forEach(function (item) {
+                bodyHtml += renderItemRow(item);
+              });
+            }
+            bodyHtml += '</div>';
+          }
+
+          return (
+            '<article class="card store-card">' +
+              '<div class="store-header">' +
+                '<div class="store-title-group">' +
+                  '<span class="store-color-bar" style="background:' + escapeHtml(store.color) + '"></span>' +
+                  '<h2 class="store-name">' + escapeHtml(store.name) + '</h2>' +
+                  '<span class="store-badge">' + openItems.length + ' offen</span>' +
+                '</div>' +
+                '<div class="store-header-actions">' +
+                  '<button type="button" class="ghost-btn" data-quick-store="' + escapeHtml(store.id) + '" title="Hier hinzufügen" aria-label="Artikel für ' + escapeHtml(store.name) + ' hinzufügen">＋</button>' +
+                  '<button type="button" class="ghost-btn" data-open-settings="1" title="Geschäft bearbeiten" aria-label="Geschäft bearbeiten">✏️</button>' +
+                '</div>' +
+              '</div>' +
+              bodyHtml +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderFooterTools() {
+        const wrap = document.getElementById("footerTools");
+        const totalDone = state.items.filter(function (i) { return i.checked; }).length;
+        if (totalDone > 0) {
+          wrap.innerHTML = '<button type="button" class="btn btn-secondary btn-sm" id="btnClearAllDone">🧹 Alle erledigten Artikel entfernen (' + totalDone + ')</button>';
+          document.getElementById("btnClearAllDone").addEventListener("click", function () {
+            state.items = state.items.filter(function (i) { return !i.checked; });
+            saveState();
+            renderAll();
+            showToast("Erledigte Artikel entfernt");
+          });
+        } else {
+          wrap.innerHTML = "";
+        }
+      }
+
+      function renderAll() {
+        renderHeaderStats();
+        renderStoreSelect();
+        renderFilterBar();
+        renderStores();
+        renderFooterTools();
+      }
+
+      // Add Item
+      document.getElementById("addForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameEl = document.getElementById("inputName");
+        const qtyEl = document.getElementById("inputQty");
+        const unitEl = document.getElementById("inputUnit");
+        const storeEl = document.getElementById("inputStore");
+        const noteEl = document.getElementById("inputNote");
+
+        const name = nameEl.value.trim();
+        if (!name) return;
+
+        const newItem = {
+          id: uid(),
+          name: name,
+          qty: qtyEl.value.trim(),
+          unit: unitEl.value,
+          storeId: storeEl.value,
+          note: noteEl.value.trim(),
+          checked: false,
+          createdAt: Date.now(),
+          checkedAt: null
+        };
+
+        state.items.push(newItem);
+        state.lastStoreId = storeEl.value;
+        saveState();
+
+        nameEl.value = "";
+        qtyEl.value = "1";
+        noteEl.value = "";
+        renderAll();
+        nameEl.focus();
+        showToast("„" + name + "“ hinzugefügt");
+      });
+
+      // Filter click
+      document.getElementById("filterBar").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        state.selectedFilter = btn.getAttribute("data-filter");
+        if (state.selectedFilter !== "all") {
+          state.lastStoreId = state.selectedFilter;
+        }
+        saveState();
+        renderAll();
+      });
+
+      // Store container interactions
+      document.getElementById("storesContainer").addEventListener("click", function (e) {
+        const quickBtn = e.target.closest("[data-quick-store]");
+        if (quickBtn) {
+          const sId = quickBtn.getAttribute("data-quick-store");
+          state.lastStoreId = sId;
+          document.getElementById("inputStore").value = sId;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(function () {
+            document.getElementById("inputName").focus();
+          }, 250);
+          return;
+        }
+
+        const editStoreBtn = e.target.closest("[data-open-settings]");
+        if (editStoreBtn) {
+          openSettingsModal();
+          return;
+        }
+
+        const clearStoreBtn = e.target.closest("[data-clear-store]");
+        if (clearStoreBtn) {
+          const sId = clearStoreBtn.getAttribute("data-clear-store");
+          state.items = state.items.filter(function (i) {
+            return !(i.storeId === sId && i.checked);
+          });
+          saveState();
+          renderAll();
+          showToast("Erledigte Artikel geleert");
+          return;
+        }
+
+        const row = e.target.closest(".item-row");
+        if (!row) return;
+        const itemId = row.getAttribute("data-id");
+
+        const menuBtn = e.target.closest('[data-action="menu"]');
+        if (menuBtn) {
+          openItemModal(itemId);
+          return;
+        }
+
+        const toggleEl = e.target.closest('[data-action="toggle"]');
+        if (toggleEl) {
+          const item = state.items.find(function (i) { return i.id === itemId; });
+          if (!item) return;
+          item.checked = !item.checked;
+          item.checkedAt = item.checked ? Date.now() : null;
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Item Modal
+      function openItemModal(itemId) {
+        const item = state.items.find(function (i) { return i.id === itemId; });
+        if (!item) return;
+        activeItemId = itemId;
+
+        document.getElementById("itemModalTitle").textContent = item.name;
+        document.getElementById("editName").value = item.name;
+        document.getElementById("editQty").value = item.qty;
+        document.getElementById("editUnit").value = item.unit;
+        document.getElementById("editNote").value = item.note || "";
+        updateQtyDisplay(item);
+        renderMoveGrid(item);
+        openModal("itemModal");
+      }
+
+      function updateQtyDisplay(item) {
+        const txt = formatQty(item.qty, item.unit) || "Keine Menge";
+        document.getElementById("qtyDisplay").textContent = txt;
+        document.getElementById("editQty").value = item.qty;
+      }
+
+      function renderMoveGrid(item) {
+        const grid = document.getElementById("moveGrid");
+        grid.innerHTML = state.stores.map(function (s) {
+          const isCur = s.id === item.storeId;
+          return (
+            '<button type="button" class="move-btn ' + (isCur ? "current" : "") + '" data-move-store="' + escapeHtml(s.id) + '">' +
+              '<span class="pill-dot" style="background:' + escapeHtml(s.color) + '"></span>' +
+              '<span>' + escapeHtml(s.name) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function stepQty(delta) {
+        const item = state.items.find(function (i) { return i.id === activeItemId; });
+        if (!item) return;
+        const unit = document.getElementById("editUnit").value;
+        let step = 1;
+        if (unit === "g" || unit === "ml") step = 50;
+        else if (unit === "kg" || unit === "l") step = 0.5;
+
+        const current = parseNumber(document.getElementById("editQty").value);
+        const base = current === null ? 0 : current;
+        const next = Math.max(0, base + delta * step);
+        item.qty = next === 0 ? "" : formatNumber(next);
+        item.unit = unit;
+        saveState();
+        updateQtyDisplay(item);
+        renderAll();
+      }
+
+      document.getElementById("qtyMinus").addEventListener("click", function () { stepQty(-1); });
+      document.getElementById("qtyPlus").addEventListener("click", function () { stepQty(1); });
+
+      document.getElementById("moveGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-move-store]");
+        if (!btn) return;
+        const item = state.items.find(function (i) { return i.id === activeItemId; });
+        if (!item) return;
+        const targetStoreId = btn.getAttribute("data-move-store");
+        item.storeId = targetStoreId;
+        saveState();
+        renderMoveGrid(item);
+        renderAll();
+        const store = state.stores.find(function (s) { return s.id === targetStoreId; });
+        showToast("Verschoben nach " + (store ? store.name : ""));
+      });
+
+      document.getElementById("btnSaveEdit").addEventListener("click", function () {
+        const item = state.items.find(function (i) { return i.id === activeItemId; });
+        if (!item) return;
+        const newName = document.getElementById("editName").value.trim();
+        if (!newName) return;
+        item.name = newName;
+        item.qty = document.getElementById("editQty").value.trim();
+        item.unit = document.getElementById("editUnit").value;
+        item.note = document.getElementById("editNote").value.trim();
+        saveState();
+        renderAll();
+        closeModal("itemModal");
+        showToast("Änderungen gespeichert");
+      });
+
+      document.getElementById("btnAddFavFromItem").addEventListener("click", function () {
+        const item = state.items.find(function (i) { return i.id === activeItemId; });
+        if (!item) return;
+        const exists = state.favorites.some(function (f) {
+          return f.name.toLowerCase() === item.name.toLowerCase() && f.storeId === item.storeId;
+        });
+        if (!exists) {
+          state.favorites.push({
+            id: uid(),
+            name: item.name,
+            qty: item.qty,
+            unit: item.unit,
+            storeId: item.storeId,
+            note: item.note || ""
+          });
+          saveState();
+          showToast("Als Stammartikel gespeichert ⭐");
+        } else {
+          showToast("Ist bereits in deinen Stammartikeln");
+        }
+        closeModal("itemModal");
+      });
+
+      document.getElementById("btnDeleteItem").addEventListener("click", function () {
+        state.items = state.items.filter(function (i) { return i.id !== activeItemId; });
+        saveState();
+        renderAll();
+        closeModal("itemModal");
+        showToast("Artikel gelöscht");
+      });
+
+      // Favorites Modal
+      function renderFavorites() {
+        const wrap = document.getElementById("favList");
+        if (state.favorites.length === 0) {
+          wrap.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 18px 0;">Noch keine Stammartikel gespeichert.</p>';
+          return;
+        }
+        wrap.innerHTML = state.favorites.map(function (fav) {
+          const store = state.stores.find(function (s) { return s.id === fav.storeId; }) || state.stores[0];
+          const qtyText = formatQty(fav.qty, fav.unit);
+          return (
+            '<div class="fav-item">' +
+              '<div class="fav-info">' +
+                '<div class="fav-name">' + escapeHtml(fav.name) + (qtyText ? ' · ' + escapeHtml(qtyText) : '') + '</div>' +
+                '<div class="fav-meta">' + escapeHtml(store.name) + (fav.note ? ' · ' + escapeHtml(fav.note) : '') + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-fav-add="' + escapeHtml(fav.id) + '">+ Liste</button>' +
+              '<button type="button" class="ghost-btn" data-fav-del="' + escapeHtml(fav.id) + '" aria-label="Entfernen">🗑️</button>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("btnFavorites").addEventListener("click", function () {
+        renderFavorites();
+        openModal("favModal");
+      });
+
+      document.getElementById("favList").addEventListener("click", function (e) {
+        const addBtn = e.target.closest("[data-fav-add]");
+        if (addBtn) {
+          const fav = state.favorites.find(function (f) { return f.id === addBtn.getAttribute("data-fav-add"); });
+          if (!fav) return;
+          state.items.push({
+            id: uid(),
+            name: fav.name,
+            qty: fav.qty,
+            unit: fav.unit,
+            storeId: fav.storeId,
+            note: fav.note || "",
+            checked: false,
+            createdAt: Date.now(),
+            checkedAt: null
+          });
+          saveState();
+          renderAll();
+          showToast("„" + fav.name + "“ auf die Liste gesetzt");
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-fav-del]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-fav-del");
+          state.favorites = state.favorites.filter(function (f) { return f.id !== id; });
+          saveState();
+          renderFavorites();
+          showToast("Stammartikel entfernt");
+        }
+      });
+
+      // Share Modal
+      function buildShareText() {
+        const lines = ["🛒 Einkaufsliste"];
+        let hasAny = false;
+        state.stores.forEach(function (store) {
+          const openItems = state.items.filter(function (i) {
+            return i.storeId === store.id && !i.checked;
+          });
+          if (openItems.length > 0) {
+            hasAny = true;
+            lines.push("");
+            lines.push("▪ " + store.name);
+            openItems.forEach(function (item) {
+              const q = formatQty(item.qty, item.unit);
+              const note = item.note ? " (" + item.note + ")" : "";
+              lines.push("  - " + (q ? q + " " : "") + item.name + note);
+            });
+          }
+        });
+        if (!hasAny) {
+          return "🛒 Einkaufsliste ist aktuell leer.";
+        }
+        return lines.join("\n");
+      }
+
+      document.getElementById("btnShare").addEventListener("click", function () {
+        const txt = buildShareText();
+        document.getElementById("shareText").value = txt;
+        const nativeBtn = document.getElementById("btnNativeShare");
+        nativeBtn.style.display = navigator.share ? "inline-flex" : "none";
+        openModal("shareModal");
+      });
+
+      document.getElementById("btnCopyShare").addEventListener("click", function () {
+        const ta = document.getElementById("shareText");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(function () {
+            showToast("In die Zwischenablage kopiert 📋");
+          }).catch(function () {
+            ta.select();
+            document.execCommand("copy");
+            showToast("In die Zwischenablage kopiert 📋");
+          });
+        } else {
+          ta.select();
+          document.execCommand("copy");
+          showToast("In die Zwischenablage kopiert 📋");
+        }
+      });
+
+      document.getElementById("btnNativeShare").addEventListener("click", function () {
+        if (!navigator.share) return;
+        navigator.share({
+          title: "Meine Einkaufsliste",
+          text: document.getElementById("shareText").value
+        }).catch(function () {});
+      });
+
+      // Settings & Backup Modal
+      function openSettingsModal() {
+        const wrap = document.getElementById("storeSettingsList");
+        wrap.innerHTML = state.stores.map(function (store, idx) {
+          return (
+            '<div class="store-setting-row">' +
+              '<input type="color" class="color-input" data-store-color="' + idx + '" value="' + escapeHtml(store.color) + '" />' +
+              '<input type="text" class="input" data-store-name="' + idx + '" value="' + escapeHtml(store.name) + '" placeholder="Geschäft ' + (idx + 1) + '" />' +
+            '</div>'
+          );
+        }).join("");
+        openModal("settingsModal");
+      }
+
+      document.getElementById("btnSettings").addEventListener("click", openSettingsModal);
+
+      document.getElementById("btnSaveStores").addEventListener("click", function () {
+        state.stores.forEach(function (store, idx) {
+          const nameInput = document.querySelector('[data-store-name="' + idx + '"]');
+          const colorInput = document.querySelector('[data-store-color="' + idx + '"]');
+          if (nameInput && nameInput.value.trim()) {
+            store.name = nameInput.value.trim();
+          }
+          if (colorInput && colorInput.value) {
+            store.color = colorInput.value;
+          }
+        });
+        saveState();
+        renderAll();
+        closeModal("settingsModal");
+        showToast("Geschäfte aktualisiert");
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", function () {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          version: 1,
+          data: state
+        }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = "einkaufsliste-backup-" + dateStr + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("Backup heruntergeladen 💾");
+      });
+
+      document.getElementById("btnImportJsonTrigger").addEventListener("click", function () {
+        document.getElementById("importJsonFile").click();
+      });
+
+      document.getElementById("importJsonFile").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const data = parsed.data ? parsed.data : parsed;
+            if (!data || !Array.isArray(data.stores) || data.stores.length !== 4 || !Array.isArray(data.items)) {
+              showToast("Ungültige Backup-Datei");
+              return;
+            }
+            state = {
+              stores: data.stores,
+              items: data.items,
+              favorites: Array.isArray(data.favorites) ? data.favorites : [],
+              selectedFilter: "all",
+              lastStoreId: data.stores[0].id
+            };
+            saveState();
+            renderAll();
+            closeModal("settingsModal");
+            showToast("Backup erfolgreich wiederhergestellt");
+          } catch (err) {
+            showToast("Datei konnte nicht gelesen werden");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnClearAllItems").addEventListener("click", function () {
+        if (!confirm("Wirklich alle Artikel von der Einkaufsliste löschen?")) return;
+        state.items = [];
+        saveState();
+        renderAll();
+        closeModal("settingsModal");
+        showToast("Liste komplett geleert");
+      });
+
+      // Modal closing
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeModal(btn.getAttribute("data-close"));
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) {
+            backdrop.classList.remove("open");
+          }
+        });
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
