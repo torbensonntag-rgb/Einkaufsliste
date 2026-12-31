@@ -582,6 +582,12 @@
       margin-bottom: 6px;
     }
 
+    .sheet-hint {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
     .qty-stepper {
       display: flex;
       align-items: center;
@@ -666,12 +672,53 @@
       color: var(--text-muted);
     }
 
-    /* Store settings row */
+    /* Store & Unit settings rows */
     .store-setting-row {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 10px;
+    }
+
+    .unit-add-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .unit-add-row .btn {
+      width: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .unit-settings-list {
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 10px;
+    }
+
+    .unit-setting-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .unit-setting-row .input {
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+
+    .unit-action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .unit-action-row .btn {
+      flex: 1;
     }
 
     .color-input {
@@ -746,7 +793,7 @@
       <div class="header-actions">
         <button class="icon-btn" id="btnFavorites" title="Stammartikel" aria-label="Stammartikel">⭐</button>
         <button class="icon-btn" id="btnShare" title="Liste teilen / kopieren" aria-label="Liste teilen">📤</button>
-        <button class="icon-btn" id="btnSettings" title="Geschäfte &amp; Backup" aria-label="Einstellungen">⚙️</button>
+        <button class="icon-btn" id="btnSettings" title="Geschäfte, Einheiten &amp; Backup" aria-label="Einstellungen">⚙️</button>
       </div>
     </div>
   </header>
@@ -771,24 +818,7 @@
             placeholder="Menge"
             value="1"
           />
-          <select id="inputUnit" class="select" aria-label="Einheit">
-            <option value="Stück">Stück</option>
-            <option value="g">g</option>
-            <option value="kg">kg</option>
-            <option value="ml">ml</option>
-            <option value="l">Liter (l)</option>
-            <option value="Packung">Packung</option>
-            <option value="Dose">Dose</option>
-            <option value="Flasche">Flasche</option>
-            <option value="Glas">Glas</option>
-            <option value="Becher">Becher</option>
-            <option value="Beutel">Beutel</option>
-            <option value="Bund">Bund</option>
-            <option value="Netz">Netz</option>
-            <option value="Scheiben">Scheiben</option>
-            <option value="Rolle">Rolle</option>
-            <option value="">(ohne Einheit)</option>
-          </select>
+          <select id="inputUnit" class="select" aria-label="Einheit"></select>
         </div>
         <div class="form-row-store">
           <select id="inputStore" class="select" aria-label="Geschäft"></select>
@@ -842,24 +872,7 @@
           <input type="text" id="editName" class="input" placeholder="Artikelname" />
           <div class="form-row-2">
             <input type="text" inputmode="decimal" id="editQty" class="input" placeholder="Menge" />
-            <select id="editUnit" class="select">
-              <option value="Stück">Stück</option>
-              <option value="g">g</option>
-              <option value="kg">kg</option>
-              <option value="ml">ml</option>
-              <option value="l">Liter (l)</option>
-              <option value="Packung">Packung</option>
-              <option value="Dose">Dose</option>
-              <option value="Flasche">Flasche</option>
-              <option value="Glas">Glas</option>
-              <option value="Becher">Becher</option>
-              <option value="Beutel">Beutel</option>
-              <option value="Bund">Bund</option>
-              <option value="Netz">Netz</option>
-              <option value="Scheiben">Scheiben</option>
-              <option value="Rolle">Rolle</option>
-              <option value="">(ohne Einheit)</option>
-            </select>
+            <select id="editUnit" class="select"></select>
           </div>
           <input type="text" id="editNote" class="input" placeholder="Notiz (optional)" />
         </div>
@@ -909,7 +922,7 @@
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title" id="settingsModalTitle">⚙️ Geschäfte &amp; Datensicherung</h2>
+        <h2 class="sheet-title" id="settingsModalTitle">⚙️ Einstellungen &amp; Backup</h2>
         <button class="ghost-btn" data-close="settingsModal" aria-label="Schließen">✕</button>
       </div>
 
@@ -917,6 +930,22 @@
         <span class="sheet-label">Deine 4 Geschäfte (Name &amp; Farbe)</span>
         <div id="storeSettingsList"></div>
         <button type="button" class="btn btn-primary" id="btnSaveStores">Geschäfte speichern</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <div class="sheet-section">
+        <span class="sheet-label">Deine Einheiten / Stückelungen</span>
+        <p class="sheet-hint">Füge neue Einheiten hinzu (z. B. Colli, Kasten, Schale), benenne vorhandene um oder lösche, was du nicht brauchst.</p>
+        <div class="unit-add-row">
+          <input type="text" id="newUnitInput" class="input" placeholder="Neue Einheit (z. B. Colli, Kasten...)" />
+          <button type="button" class="btn btn-primary" id="btnAddUnit">+ Neu</button>
+        </div>
+        <div class="unit-settings-list" id="unitSettingsList"></div>
+        <div class="unit-action-row">
+          <button type="button" class="btn btn-primary" id="btnSaveUnits">Einheiten speichern</button>
+          <button type="button" class="btn btn-secondary" id="btnResetUnits" style="flex:0 0 auto;" title="Standard-Einheiten wiederherstellen">↺ Standard</button>
+        </div>
       </div>
 
       <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;" />
@@ -956,9 +985,42 @@
         { id: "store_4", name: "Lidl / Sonstiges", color: "#d97706" }
       ];
 
+      const DEFAULT_UNITS = [
+        "Stück",
+        "g",
+        "kg",
+        "ml",
+        "l",
+        "Packung",
+        "Dose",
+        "Flasche",
+        "Glas",
+        "Becher",
+        "Beutel",
+        "Bund",
+        "Netz",
+        "Scheiben",
+        "Rolle"
+      ];
+
+      function normalizeUnits(arr) {
+        if (!Array.isArray(arr)) return DEFAULT_UNITS.slice();
+        const seen = new Set();
+        const clean = [];
+        arr.forEach(function (u) {
+          const val = String(u || "").trim();
+          if (val && !seen.has(val.toLowerCase())) {
+            seen.add(val.toLowerCase());
+            clean.push(val);
+          }
+        });
+        return clean.length > 0 ? clean : DEFAULT_UNITS.slice();
+      }
+
       function createEmptyState() {
         return {
           stores: DEFAULT_STORES.map(function (s) { return Object.assign({}, s); }),
+          units: DEFAULT_UNITS.slice(),
           items: [],
           favorites: [],
           selectedFilter: "all",
@@ -976,6 +1038,7 @@
           }
           return {
             stores: parsed.stores,
+            units: normalizeUnits(parsed.units),
             items: Array.isArray(parsed.items) ? parsed.items : [],
             favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
             selectedFilter: parsed.selectedFilter || "all",
@@ -1047,6 +1110,36 @@
 
       function closeModal(id) {
         document.getElementById(id).classList.remove("open");
+      }
+
+      function buildUnitOptionsHtml(extraUnit) {
+        const list = state.units.slice();
+        const extra = String(extraUnit || "").trim();
+        if (extra && !list.includes(extra)) {
+          list.unshift(extra);
+        }
+        let html = list.map(function (u) {
+          const label = u === "l" ? "Liter (l)" : u;
+          return '<option value="' + escapeHtml(u) + '">' + escapeHtml(label) + '</option>';
+        }).join("");
+        html += '<option value="">(ohne Einheit)</option>';
+        return html;
+      }
+
+      function renderUnitSelects() {
+        const inputSel = document.getElementById("inputUnit");
+        const prevInput = inputSel.value;
+        inputSel.innerHTML = buildUnitOptionsHtml();
+        if (prevInput === "" || state.units.includes(prevInput)) {
+          inputSel.value = prevInput || state.units[0] || "";
+        } else {
+          inputSel.value = state.units[0] || "";
+        }
+
+        const editSel = document.getElementById("editUnit");
+        const prevEdit = editSel.value;
+        editSel.innerHTML = buildUnitOptionsHtml(prevEdit);
+        editSel.value = prevEdit;
       }
 
       function renderStoreSelect() {
@@ -1181,6 +1274,7 @@
 
       function renderAll() {
         renderHeaderStats();
+        renderUnitSelects();
         renderStoreSelect();
         renderFilterBar();
         renderStores();
@@ -1297,7 +1391,9 @@
         document.getElementById("itemModalTitle").textContent = item.name;
         document.getElementById("editName").value = item.name;
         document.getElementById("editQty").value = item.qty;
-        document.getElementById("editUnit").value = item.unit;
+        const editUnitSel = document.getElementById("editUnit");
+        editUnitSel.innerHTML = buildUnitOptionsHtml(item.unit);
+        editUnitSel.value = item.unit || "";
         document.getElementById("editNote").value = item.note || "";
         updateQtyDisplay(item);
         renderMoveGrid(item);
@@ -1327,9 +1423,10 @@
         const item = state.items.find(function (i) { return i.id === activeItemId; });
         if (!item) return;
         const unit = document.getElementById("editUnit").value;
+        const unitLower = String(unit || "").trim().toLowerCase();
         let step = 1;
-        if (unit === "g" || unit === "ml") step = 50;
-        else if (unit === "kg" || unit === "l") step = 0.5;
+        if (unitLower === "g" || unitLower === "gramm" || unitLower === "ml") step = 50;
+        else if (unitLower === "kg" || unitLower === "kilo" || unitLower === "l" || unitLower === "liter") step = 0.5;
 
         const current = parseNumber(document.getElementById("editQty").value);
         const base = current === null ? 0 : current;
@@ -1523,6 +1620,19 @@
       });
 
       // Settings & Backup Modal
+      function renderUnitSettings() {
+        const wrap = document.getElementById("unitSettingsList");
+        wrap.innerHTML = state.units.map(function (unit, idx) {
+          return (
+            '<div class="unit-setting-row">' +
+              '<input type="text" class="input" data-unit-idx="' + idx + '" value="' + escapeHtml(unit) + '" placeholder="Einheit" />' +
+              '<button type="button" class="ghost-btn" data-unit-up="' + idx + '" title="Nach oben" aria-label="Nach oben"' + (idx === 0 ? ' style="opacity:0.3;" disabled' : '') + '>▲</button>' +
+              '<button type="button" class="ghost-btn" data-unit-del="' + idx + '" title="Einheit löschen" aria-label="Einheit löschen">🗑️</button>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
       function openSettingsModal() {
         const wrap = document.getElementById("storeSettingsList");
         wrap.innerHTML = state.stores.map(function (store, idx) {
@@ -1533,6 +1643,8 @@
             '</div>'
           );
         }).join("");
+        document.getElementById("newUnitInput").value = "";
+        renderUnitSettings();
         openModal("settingsModal");
       }
 
@@ -1551,14 +1663,113 @@
         });
         saveState();
         renderAll();
-        closeModal("settingsModal");
         showToast("Geschäfte aktualisiert");
+      });
+
+      function addNewUnit() {
+        const inp = document.getElementById("newUnitInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        const exists = state.units.some(function (u) {
+          return u.toLowerCase() === val.toLowerCase();
+        });
+        if (exists) {
+          showToast("Diese Einheit gibt es schon");
+          return;
+        }
+        // First capture any unsaved edits from existing inputs
+        const edited = [];
+        document.querySelectorAll("[data-unit-idx]").forEach(function (el) {
+          const t = el.value.trim();
+          if (t) edited.push(t);
+        });
+        edited.push(val);
+        state.units = normalizeUnits(edited);
+        saveState();
+        inp.value = "";
+        renderUnitSettings();
+        renderUnitSelects();
+        document.getElementById("inputUnit").value = val;
+        showToast("Einheit „" + val + "“ hinzugefügt");
+      }
+
+      document.getElementById("btnAddUnit").addEventListener("click", addNewUnit);
+      document.getElementById("newUnitInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addNewUnit();
+        }
+      });
+
+      document.getElementById("unitSettingsList").addEventListener("click", function (e) {
+        const upBtn = e.target.closest("[data-unit-up]");
+        if (upBtn) {
+          const idx = parseInt(upBtn.getAttribute("data-unit-up"), 10);
+          if (idx > 0 && idx < state.units.length) {
+            const edited = [];
+            document.querySelectorAll("[data-unit-idx]").forEach(function (el) {
+              edited.push(el.value.trim());
+            });
+            const tmp = edited[idx - 1];
+            edited[idx - 1] = edited[idx];
+            edited[idx] = tmp;
+            state.units = normalizeUnits(edited);
+            saveState();
+            renderUnitSettings();
+            renderUnitSelects();
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-unit-del]");
+        if (delBtn) {
+          const idx = parseInt(delBtn.getAttribute("data-unit-del"), 10);
+          if (state.units.length <= 1) {
+            showToast("Mindestens eine Einheit muss bleiben");
+            return;
+          }
+          const edited = [];
+          document.querySelectorAll("[data-unit-idx]").forEach(function (el, i) {
+            if (i !== idx && el.value.trim()) edited.push(el.value.trim());
+          });
+          state.units = normalizeUnits(edited);
+          saveState();
+          renderUnitSettings();
+          renderUnitSelects();
+          showToast("Einheit entfernt");
+        }
+      });
+
+      document.getElementById("btnSaveUnits").addEventListener("click", function () {
+        const edited = [];
+        document.querySelectorAll("[data-unit-idx]").forEach(function (el) {
+          const t = el.value.trim();
+          if (t) edited.push(t);
+        });
+        if (edited.length === 0) {
+          showToast("Mindestens eine Einheit eingeben");
+          return;
+        }
+        state.units = normalizeUnits(edited);
+        saveState();
+        renderUnitSettings();
+        renderUnitSelects();
+        showToast("Einheiten gespeichert");
+      });
+
+      document.getElementById("btnResetUnits").addEventListener("click", function () {
+        if (!confirm("Einheiten wieder auf die Standardliste zurücksetzen?")) return;
+        state.units = DEFAULT_UNITS.slice();
+        saveState();
+        renderUnitSettings();
+        renderUnitSelects();
+        showToast("Standard-Einheiten wiederhergestellt");
       });
 
       document.getElementById("btnExportJson").addEventListener("click", function () {
         const payload = JSON.stringify({
           exportedAt: new Date().toISOString(),
-          version: 1,
+          version: 2,
           data: state
         }, null, 2);
         const blob = new Blob([payload], { type: "application/json" });
@@ -1592,6 +1803,7 @@
             }
             state = {
               stores: data.stores,
+              units: normalizeUnits(data.units),
               items: data.items,
               favorites: Array.isArray(data.favorites) ? data.favorites : [],
               selectedFilter: "all",
